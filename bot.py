@@ -156,6 +156,8 @@ def main():
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message))
     logger.info("Bot is running...")
     app.run_polling(drop_pending_updates=True)
+    # PythonAnywhere: This long-polling approach keeps the process alive continuously.
+    # No additional keepalive script needed.
 
 if __name__ == "__main__":
     main()
